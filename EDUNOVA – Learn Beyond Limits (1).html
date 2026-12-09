@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EDUNOVA – Learn Beyond Limits</title>
+<meta name="claude:search" content="EDUNOVA is a Bangla and English MCQ practice app for Bangladeshi HSC Humanities students. Pick one of 15 papers and a chapter, answer multiple-choice questions, see your quiz score, and track progress on a dashboard. Navy and gold design, works on phones. Similar to a quiz or exam-prep app.">
+<style>
+:root{--navy:#0b1f44;--navy2:#1b3a7a;--gold:#c9a227;--bg:#f4f6fb;--card:#fff;--tx:#14213d;--mut:#5b6b8a;--bd:#dde3ef;--ok:#17805a;--bad:#c0392b;--okbg:#e4f5ec;--badbg:#fbe9e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#09132a;--card:#111f3d;--tx:#eef2fb;--mut:#a3b3d3;--bd:#25396a;--ok:#4cd39a;--bad:#ff8272;--okbg:#10382e;--badbg:#401f1f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#09132a;--card:#111f3d;--tx:#eef2fb;--mut:#a3b3d3;--bd:#25396a;--ok:#4cd39a;--bad:#ff8272;--okbg:#10382e;--badbg:#401f1f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+h1,h2,h3,.brand{font-family:Georgia,"Times New Roman",serif;margin:0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:10px 16px;border-bottom:2px solid var(--gold)}
+.brand{font-size:1.35rem;letter-spacing:.06em;cursor:pointer;background:none;border:0;color:#fff;padding:0}
+.brand i{color:var(--gold);font-style:normal}
+nav{display:flex;gap:4px}
+nav button{background:none;border:0;color:#cfd8ee;padding:8px 12px;border-radius:8px;font:inherit;font-size:.95rem;cursor:pointer}
+nav button.on,nav button:hover{background:rgba(255,255,255,.12);color:#fff}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:28px 22px;border-bottom:4px solid var(--gold)}
+.hero h1{font-size:clamp(2rem,8vw,3.2rem);letter-spacing:.04em;line-height:1.1}
+.hero .tag{color:var(--gold);font-weight:600;letter-spacing:.14em;margin:6px 0 12px}
+.hero p{max-width:46ch;color:#d9e1f3;margin:0 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;background:var(--navy2);color:#fff}
+.btn.gold{background:var(--gold);color:#241c00}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:disabled{opacity:.5;cursor:default}
+.demo{margin-top:22px;background:var(--card);color:var(--tx);border-radius:12px;padding:16px}
+.demo b{display:block;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:16px 0}
+h2{font-size:1.6rem;margin:6px 0 4px}
+.mut{color:var(--mut);margin:0}
+.stat{font-family:Georgia,serif;font-size:2rem;color:var(--navy2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stat{color:var(--gold)}}
+:root[data-theme="dark"] .stat{color:var(--gold)}
+.pick{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:14px 16px;cursor:pointer}
+.pick:hover{border-color:var(--gold)}
+.pick small{display:block;color:var(--mut)}
+.bar{height:8px;border-radius:99px;background:var(--bd);overflow:hidden;margin:8px 0}
+.bar span{display:block;height:100%;background:var(--gold);border-radius:99px}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--bd);border-radius:10px;padding:13px 14px;margin:8px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default;color:inherit}
+.score{font-family:Georgia,serif;font-size:3.4rem;color:var(--navy2);line-height:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .score{color:var(--gold)}}
+:root[data-theme="dark"] .score{color:var(--gold)}
+.rev{border-left:4px solid var(--bad);padding:4px 12px;margin:10px 0}
+.hist{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.back{background:none;border:0;color:var(--mut);font:inherit;cursor:pointer;padding:0 0 8px}
+nav button.lg{border:1px solid var(--gold);color:var(--gold);margin-left:4px}
+body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Hind Siliguri",Roboto,sans-serif}
+</style>
+</head>
+<body>
+<header>
+  <button class="brand" data-act="go" data-x="home" aria-label="EDUNOVA home">EDU<i>NOVA</i></button>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<script>
+var T={home:["হোম","Home"],dash:["ড্যাশবোর্ড","Dashboard"],subs:["বিষয়সমূহ","Subjects"],
+intro:["এইচএসসি মানবিক শাখার শিক্ষার্থীদের জন্য বিনামূল্যে এমসিকিউ অনুশীলন। বিষয় ও অধ্যায় বেছে নিন, উত্তর দিন এবং নিজের অগ্রগতি দেখুন।","Free MCQ practice for HSC Humanities students. Pick a subject and chapter, answer questions, and watch your progress grow."],
+start:["অনুশীলন শুরু করুন","Start practising"],mydash:["আমার ড্যাশবোর্ড","My dashboard"],try:["একটি প্রশ্ন চেষ্টা করুন","Try one question now"],
+f1:["বিষয় ও অধ্যায়","Subjects and chapters"],f1t:["১৫টি পত্র থেকে বেছে নিন।","Choose from 15 papers."],
+f2:["এমসিকিউ অনুশীলন","MCQ practice"],f2t:["প্রতিটি উত্তরের পর ব্যাখ্যা দেখুন।","See an explanation after every answer."],
+f3:["অগ্রগতি","Progress"],f3t:["স্কোর ও অধ্যায় এই ডিভাইসে সংরক্ষিত থাকে।","Scores and chapters are saved on this device."],
+dt:["শিক্ষার্থীর ড্যাশবোর্ড","Student dashboard"],dn:["আপনার অগ্রগতি এই ব্রাউজারে সংরক্ষিত।","Your progress is saved in this browser."],
+qz:["কুইজ দিয়েছেন","Quizzes taken"],qa:["প্রশ্নের উত্তর","Questions answered"],av:["গড় স্কোর","Average score"],
+sp:["পড়াশোনার অগ্রগতি","Study progress"],rq:["সাম্প্রতিক কুইজ","Recent quizzes"],
+none:["এখনো কোনো কুইজ দেননি। প্রথম কুইজের জন্য একটি বিষয় বেছে নিন।","No quizzes yet. Pick a subject to take your first one."],
+more:["আরও অনুশীলন করুন","Practise more"],reset:["অগ্রগতি মুছুন","Reset progress"],sure:["মুছতে আবার চাপ দিন","Tap again to erase progress"],
+cs:["বিষয় বেছে নিন","Choose a subject"],cst:["তারপর একটি অধ্যায় বেছে নিন।","Then pick a chapter."],all:["‹ সব বিষয়","‹ All subjects"],pc:["একটি অধ্যায় বেছে নিন।","Choose a chapter."],
+qs:[" টি প্রশ্ন"," questions"],chs:[" টি অধ্যায়"," chapters"],best:["সর্বোচ্চ স্কোর ","Best score "],nt:["এখনো চেষ্টা করেননি","Not tried yet"],soon:["প্রশ্ন শীঘ্রই আসছে","Questions coming soon"],
+qn:["প্রশ্ন","Question"],of:["/"," of "],quit:["‹ কুইজ ছাড়ুন","‹ Quit quiz"],ok:["সঠিক!","Correct!"],no:["ভুল। সঠিক উত্তর: ","Not quite. Correct answer: "],
+next:["পরবর্তী প্রশ্ন","Next question"],fin:["ফলাফল দেখুন","See results"],ex:["ব্যাখ্যা: ","Explanation: "],
+m1:["চমৎকার!","Excellent work!"],m2:["ভালো চেষ্টা। আরেকটু অনুশীলন করুন।","Good effort. A little more practice will help."],m3:["চালিয়ে যান। ভুলগুলো দেখে আবার চেষ্টা করুন।","Keep going. Review the answers below and try again."],
+again:["আবার চেষ্টা করুন","Try again"],other:["অন্য অধ্যায়","Other chapters"],rv:["ভুল উত্তরগুলো দেখুন","Review your mistakes"],
+perf:["পূর্ণ স্কোর! সব উত্তর সঠিক।","Perfect score. Every answer was right."],yr:["আপনার উত্তর: ","Your answer: "],co:["সঠিক: ","Correct: "]};
+var lang="bn";try{lang=localStorage.getItem("edunova-lang")||"bn"}catch(e){}
+function t(k){return T[k][lang==="bn"?0:1]}
+function N(x){x=String(x);return lang==="bn"?x.replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]}):x}
+function nm(o){return lang==="bn"?o.b:o.e}
+function C(b,e,q){return{b:b,e:e,q:q||[]}}
+function S(b,e,c){return{b:b,e:e,c:c}}
+var SUBJECTS=[
+S("বাংলা ১ম পত্র","Bangla 1st Paper",[C("গদ্য","Prose",[["‘অপরিচিতা’ গল্পের রচয়িতা কে?",["রবীন্দ্রনাথ ঠাকুর","শরৎচন্দ্র চট্টোপাধ্যায়","কাজী নজরুল ইসলাম","বঙ্কিমচন্দ্র চট্টোপাধ্যায়"],0,"‘অপরিচিতা’ রবীন্দ্রনাথ ঠাকুরের লেখা ছোটগল্প।"],["‘বই পড়া’ প্রবন্ধের লেখক কে?",["প্রমথ চৌধুরী","মোতাহের হোসেন চৌধুরী","মুহম্মদ শহীদুল্লাহ","আবুল ফজল"],0,"‘বই পড়া’ প্রমথ চৌধুরীর প্রবন্ধ।"]]),C("কবিতা","Poetry")]),
+S("বাংলা ২য় পত্র","Bangla 2nd Paper",[C("ব্যাকরণ","Grammar",[["বাংলা বর্ণমালায় স্বরবর্ণ কয়টি?",["৭টি","১১টি","১০টি","৩৯টি"],1,"বাংলা বর্ণমালায় ১১টি স্বরবর্ণ ও ৩৯টি ব্যঞ্জনবর্ণ আছে।"],["‘সন্ধি’ শব্দের অর্থ কী?",["বিচ্ছেদ","মিলন","গুণ","ভাগ"],1,"সন্ধি অর্থ মিলন; দুটি ধ্বনির মিলনে সন্ধি হয়।"]]),C("নির্মিতি","Composition")]),
+S("ইংরেজি ১ম পত্র","English 1st Paper",[C("শব্দভান্ডার","Vocabulary",[["The synonym of ‘rapid’ is:",["Slow","Quick","Weak","Late"],1,"‘Rapid’ means fast, so ‘quick’ is its synonym."],["The antonym of ‘ancient’ is:",["Old","Modern","Historic","Rare"],1,"‘Ancient’ means very old; its opposite is ‘modern’."]]),C("অনুচ্ছেদ বোধ","Reading Comprehension")]),
+S("ইংরেজি ২য় পত্র","English 2nd Paper",[C("ব্যাকরণ","Grammar",[["She ___ to school every day.",["go","goes","going","gone"],1,"A singular subject in the present simple takes -s: ‘goes’."],["The past tense of ‘write’ is:",["writed","written","wrote","writes"],2,"‘Wrote’ is the past tense; ‘written’ is the past participle."]]),C("রচনা","Writing")]),
+S("তথ্য ও যোগাযোগ প্রযুক্তি (ICT)","Information and Communication Technology (ICT)",[C("সংখ্যা পদ্ধতি","Number Systems",[["বাইনারি সংখ্যা পদ্ধতির ভিত্তি কত?",["২","৮","১০","১৬"],0,"বাইনারিতে শুধু ০ ও ১ ব্যবহৃত হয়, তাই ভিত্তি ২।"],["দশমিক সংখ্যা ৫-এর বাইনারি রূপ কোনটি?",["১১০","১০১","১১১","১০০"],1,"৫ = ৪ + ১ = ১০১।"]]),C("এইচটিএমএল ও ওয়েব","HTML and the Web")]),
+S("সমাজবিজ্ঞান ১ম পত্র","Sociology 1st Paper",[C("সমাজবিজ্ঞান পরিচিতি","Introduction to Sociology",[["সমাজবিজ্ঞানের জনক কে?",["অগাস্ট কঁৎ","কার্ল মার্কস","প্লেটো","হার্বার্ট স্পেন্সার"],0,"অগাস্ট কঁৎ প্রথম ‘সোসিওলজি’ শব্দটি ব্যবহার করেন।"],["‘Sociology’ শব্দটি কোন দুই ভাষার শব্দ থেকে এসেছে?",["আরবি ও ফারসি","লাতিন ও গ্রিক","ইংরেজি ও ফরাসি","সংস্কৃত ও পালি"],1,"Socius (লাতিন) ও Logos (গ্রিক) থেকে।"]]),C("সামাজিক প্রতিষ্ঠান","Social Institutions")]),
+S("সমাজবিজ্ঞান ২য় পত্র","Sociology 2nd Paper",[C("সামাজিক গবেষণা","Social Research",[["সামাজিক গবেষণায় তথ্য সংগ্রহের একটি পদ্ধতি কোনটি?",["সাক্ষাৎকার","অনুমান","কল্পনা","অনুকরণ"],0,"সাক্ষাৎকার, পর্যবেক্ষণ ও প্রশ্নমালা তথ্য সংগ্রহের পদ্ধতি।"],["আগে থেকে তৈরি প্রশ্নের তালিকার মাধ্যমে তথ্য সংগ্রহের হাতিয়ারকে কী বলে?",["প্রশ্নমালা","সূচিপত্র","নমুনা","ভূমিকা"],0,"প্রশ্নমালায় আগে থেকে তৈরি প্রশ্ন থাকে।"]]),C("সামাজিক সমস্যা","Social Problems")]),
+S("ইসলামের ইতিহাস ও সংস্কৃতি ১ম পত্র","Islamic History and Culture 1st Paper",[C("আরব ও নবীজীবন","Arabia and the Prophet’s Life",[["হজরত মুহাম্মদ (স.) কোথায় জন্মগ্রহণ করেন?",["মদিনা","মক্কা","তায়েফ","দামেস্ক"],1,"তিনি ৫৭০ খ্রিষ্টাব্দের দিকে মক্কায় জন্মগ্রহণ করেন।"],["হিজরত কত খ্রিষ্টাব্দে সংঘটিত হয়?",["৬১০","৬২২","৬৩২","৬৬১"],1,"৬২২ খ্রিষ্টাব্দে মক্কা থেকে মদিনায় হিজরত হয়।"]]),C("খুলাফায়ে রাশেদিন","The Rightly Guided Caliphs")]),
+S("ইসলামের ইতিহাস ও সংস্কৃতি ২য় পত্র","Islamic History and Culture 2nd Paper",[C("উমাইয়া খিলাফত","Umayyad Caliphate",[["উমাইয়া খিলাফতের প্রতিষ্ঠাতা কে?",["মুয়াবিয়া (রা.)","আবদুল মালিক","ওমর (রা.)","ইয়াজিদ"],0,"৬৬১ খ্রিষ্টাব্দে হজরত মুয়াবিয়া (রা.) এই খিলাফত প্রতিষ্ঠা করেন।"],["উমাইয়া খিলাফতের রাজধানী কোথায় ছিল?",["মদিনা","বাগদাদ","দামেস্ক","কুফা"],2,"মুয়াবিয়া (রা.) দামেস্ককে রাজধানী করেন।"]]),C("আব্বাসীয় খিলাফত","Abbasid Caliphate")]),
+S("পরিসংখ্যান ১ম পত্র","Statistics 1st Paper",[C("কেন্দ্রীয় প্রবণতা","Central Tendency",[["৩, ৫ ও ৭-এর গাণিতিক গড় কত?",["৩","৫","৭","১৫"],1,"গড় = (৩+৫+৭)÷৩ = ৫।"],["২, ৩, ৩, ৪, ৫-এর প্রচুরক কত?",["২","৩","৪","৫"],1,"৩ সবচেয়ে বেশিবার (দুইবার) এসেছে।"]]),C("বিচ্ছুরণের পরিমাপ","Measures of Dispersion")]),
+S("পরিসংখ্যান ২য় পত্র","Statistics 2nd Paper",[C("সম্ভাবনা","Probability",[["একটি মুদ্রা একবার নিক্ষেপে হেড পাওয়ার সম্ভাবনা কত?",["১","০","১/২","১/৪"],2,"দুটি সমসম্ভব ফলের একটি হেড, তাই সম্ভাবনা ১/২।"],["নিশ্চিত ঘটনার সম্ভাবনা কত?",["০","০.৫","১","২"],2,"নিশ্চিত ঘটনার সম্ভাবনা সবসময় ১।"]]),C("সম্ভাবনার বণ্টন","Probability Distributions")]),
+S("পৌরনীতি ও সুশাসন ১ম পত্র","Civics and Good Governance 1st Paper",[C("পৌরনীতির ধারণা","Introduction to Civics",[["রাষ্ট্রের মৌলিক উপাদান কয়টি?",["২","৩","৪","৫"],2,"জনসমষ্টি, নির্দিষ্ট ভূখণ্ড, সরকার ও সার্বভৌমত্ব—এই ৪টি উপাদান।"],["‘Civics’ শব্দটি কোন ল্যাটিন শব্দ থেকে এসেছে?",["Civis","Polis","Logos","Socius"],0,"Civis অর্থ নাগরিক।"]]),C("রাষ্ট্র ও সরকার","State and Government")]),
+S("পৌরনীতি ও সুশাসন ২য় পত্র","Civics and Good Governance 2nd Paper",[C("বাংলাদেশের সংবিধান","Constitution of Bangladesh",[["বাংলাদেশের সংবিধান কার্যকর হয় কত সালে?",["১৯৭১","১৯৭২","১৯৭৫","১৯৮৬"],1,"১৯৭২ সালের ১৬ ডিসেম্বর সংবিধান কার্যকর হয়।"],["বাংলাদেশের জাতীয় সংসদ কয়কক্ষবিশিষ্ট?",["এককক্ষ","দ্বিকক্ষ","ত্রিকক্ষ","চারকক্ষ"],0,"আমাদের জাতীয় সংসদ এককক্ষবিশিষ্ট।"]]),C("সুশাসন","Good Governance")]),
+S("যুক্তিবিদ্যা ১ম পত্র","Logic 1st Paper",[C("যুক্তিবিদ্যার পরিচয়","Introduction to Logic",[["‘Logic’ শব্দটি কোন গ্রিক শব্দ থেকে এসেছে?",["Logos","Socius","Civis","Ethos"],0,"Logos অর্থ চিন্তা, বুদ্ধি বা বাক্য।"],["যুক্তিবিদ্যার জনক কে?",["প্লেটো","অ্যারিস্টটল","সক্রেটিস","জন স্টুয়ার্ট মিল"],1,"অ্যারিস্টটলকে যুক্তিবিদ্যার জনক বলা হয়।"]]),C("পদ ও বাক্য","Terms and Propositions")]),
+S("যুক্তিবিদ্যা ২য় পত্র","Logic 2nd Paper",[C("অনুমান","Inference",[["সাধারণ সত্য থেকে বিশেষ সত্যে পৌঁছানোর অনুমানকে কী বলে?",["আরোহ","অবরোহ","উপমান","সংশ্লেষ"],1,"অবরোহ অনুমানে সাধারণ থেকে বিশেষ সিদ্ধান্তে যাওয়া হয়।"],["বিশেষ ঘটনা থেকে সাধারণ সিদ্ধান্তে পৌঁছানোকে কী বলে?",["অবরোহ","আরোহ","বিশ্লেষণ","সংজ্ঞা"],1,"আরোহ অনুমান বিশেষ থেকে সাধারণে যায়।"]]),C("আরোহ পদ্ধতি","Induction")])
+];
+var DEMO={bn:["সমাজবিজ্ঞানের জনক কে?",["অগাস্ট কঁৎ","কার্ল মার্কস","প্লেটো","অ্যারিস্টটল"]],en:["Who is called the father of sociology?",["Auguste Comte","Karl Marx","Plato","Aristotle"]]};
+var st={v:"home",s:0,c:0,q:[],i:0,p:null,sc:0,wrong:[],last:null,demo:null,confirm:false};
+var hist=[];
+try{hist=JSON.parse(localStorage.getItem("edunova-v2")||"[]")}catch(e){hist=[]}
+function save(){try{localStorage.setItem("edunova-v2",JSON.stringify(hist))}catch(e){}}
+function best(s,c){var a=hist.filter(function(h){return h.s===s&&h.c===c});return a.length?Math.max.apply(null,a.map(function(h){return Math.round(h.sc/h.t*100)})):null}
+function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function nav(){var a=[["home","home"],["dash","dash"],["subjects","subs"]];
+ document.getElementById("nav").innerHTML=a.map(function(x){return '<button data-act="go" data-x="'+x[0]+'" class="'+(st.v===x[0]?"on":"")+'">'+t(x[1])+'</button>'}).join("")+'<button class="lg" data-act="lang" aria-label="Language">'+(lang==="bn"?"EN":"বাং")+'</button>'}
+function home(){var d=st.demo,D=DEMO[lang],opts=D[1].map(function(o,i){var c="opt";if(d!==null){if(i===0)c+=" ok";else if(i===d)c+=" bad"}return '<button class="'+c+'" data-act="demo" data-x="'+i+'"'+(d!==null?" disabled":"")+'>'+o+'</button>'}).join("");
+ return '<section class="hero"><h1>EDUNOVA</h1><p class="tag">LEARN BEYOND LIMITS</p><p>'+t("intro")+'</p><div class="row"><button class="btn gold" data-act="go" data-x="subjects">'+t("start")+'</button><button class="btn ghost" data-act="go" data-x="dash">'+t("mydash")+'</button></div><div class="demo"><b>'+t("try")+': '+D[0]+'</b>'+opts+(d!==null?'<p class="mut">'+(d===0?t("ok"):t("no")+D[1][0])+'</p>':"")+'</div></section>'+
+ '<div class="grid">'+[1,2,3].map(function(n){return '<div class="card"><h3>'+t("f"+n)+'</h3><p class="mut">'+t("f"+n+"t")+'</p></div>'}).join("")+'</div>'}
+function dash(){var n=hist.length,q=hist.reduce(function(a,h){return a+h.t},0),sc=hist.reduce(function(a,h){return a+h.sc},0),avg=q?Math.round(sc/q*100):0;
+ var subs=SUBJECTS.map(function(s,si){var d=s.c.filter(function(c,ci){return best(si,ci)!==null}).length,p=Math.round(d/s.c.length*100);
+  return '<div class="card"><b>'+nm(s)+'</b><div class="bar"><span style="width:'+p+'%"></span></div><span class="mut">'+N(d)+' / '+N(s.c.length)+t("chs")+'</span></div>'}).join("");
+ var rec=hist.slice(-5).reverse().map(function(h){var s=SUBJECTS[h.s];return '<div class="hist"><span>'+nm(s)+' – '+nm(s.c[h.c])+'</span><b>'+N(h.sc)+'/'+N(h.t)+'</b></div>'}).join("")||'<p class="mut">'+t("none")+'</p>';
+ return '<h2>'+t("dt")+'</h2><p class="mut">'+t("dn")+'</p><div class="grid"><div class="card"><div class="stat">'+N(n)+'</div><span class="mut">'+t("qz")+'</span></div><div class="card"><div class="stat">'+N(q)+'</div><span class="mut">'+t("qa")+'</span></div><div class="card"><div class="stat">'+N(avg)+'%</div><span class="mut">'+t("av")+'</span></div></div><h3>'+t("sp")+'</h3><div class="grid">'+subs+'</div><h3>'+t("rq")+'</h3><div class="card">'+rec+'</div><div class="row" style="margin-top:14px"><button class="btn gold" data-act="go" data-x="subjects">'+t("more")+'</button>'+(n?'<button class="btn ghost" data-act="reset">'+(st.confirm?t("sure"):t("reset"))+'</button>':"")+'</div>'}
+function subjects(){return '<h2>'+t("cs")+'</h2><p class="mut">'+t("cst")+'</p><div class="grid">'+SUBJECTS.map(function(s,i){return '<button class="pick" data-act="sub" data-x="'+i+'"><b>'+nm(s)+'</b><small>'+N(s.c.length)+t("chs")+'</small></button>'}).join("")+'</div>'}
+function chapters(){var s=SUBJECTS[st.s];return '<button class="back" data-act="go" data-x="subjects">'+t("all")+'</button><h2>'+nm(s)+'</h2><p class="mut">'+t("pc")+'</p><div class="grid">'+s.c.map(function(c,i){var b=best(st.s,i),has=c.q.length>0;return '<button class="pick" data-act="ch" data-x="'+i+'"'+(has?"":" disabled style=\"opacity:.6\"")+'><b>'+nm(c)+'</b><small>'+(has?N(c.q.length)+t("qs")+' · '+(b===null?t("nt"):t("best")+N(b)+'%'):t("soon"))+'</small></button>'}).join("")+'</div>'}
+function quiz(){var q=st.q[st.i],a=st.p!==null,last=st.i===st.q.length-1;
+ return '<button class="back" data-act="go" data-x="chapters">'+t("quit")+'</button><p class="mut">'+t("qn")+' '+N(st.i+1)+t("of")+N(st.q.length)+'</p><div class="bar"><span style="width:'+Math.round(st.i/st.q.length*100)+'%"></span></div><h3>'+esc(q[0])+'</h3>'+
+ q[1].map(function(o,i){var c="opt";if(a){if(i===q[2])c+=" ok";else if(i===st.p)c+=" bad"}return '<button class="'+c+'" data-act="pick" data-x="'+i+'"'+(a?" disabled":"")+'>'+esc(o)+'</button>'}).join("")+
+ (a?'<p><b>'+(st.p===q[2]?t("ok"):t("no")+esc(q[1][q[2]]))+'</b></p><p class="mut">'+t("ex")+esc(q[3])+'</p><button class="btn gold" data-act="next">'+(last?t("fin"):t("next"))+'</button>':"")}
+function result(){var r=st.last,pc=Math.round(r.sc/r.t*100),m=pc>=80?t("m1"):pc>=50?t("m2"):t("m3");
+ var rev=st.wrong.map(function(w){return '<div class="rev"><b>'+esc(w[0])+'</b><br><span class="mut">'+t("yr")+esc(w[1])+'</span><br>'+t("co")+esc(w[2])+'<br><span class="mut">'+t("ex")+esc(w[3])+'</span></div>'}).join("");
+ var s=SUBJECTS[r.s];return '<div class="card"><p class="mut">'+nm(s)+' – '+nm(s.c[r.c])+'</p><div class="score">'+N(r.sc)+'/'+N(r.t)+'</div><p><b>'+N(pc)+'%</b> · '+m+'</p><div class="row"><button class="btn gold" data-act="ch" data-x="'+r.c+'">'+t("again")+'</button><button class="btn ghost" data-act="go" data-x="chapters">'+t("other")+'</button><button class="btn ghost" data-act="go" data-x="dash">'+t("dash")+'</button></div></div>'+(rev?'<h3 style="margin-top:20px">'+t("rv")+'</h3>'+rev:'<p><b>'+t("perf")+'</b></p>')}
+function render(){var V={home:home,dash:dash,subjects:subjects,chapters:chapters,quiz:quiz,result:result};document.documentElement.lang=lang==="bn"?"bn":"en";
+ document.getElementById("app").innerHTML=V[st.v]();nav();window.scrollTo(0,0)}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-act]");if(!b)return;var a=b.dataset.act,x=b.dataset.x,y=window.scrollY;
+ if(a==="go"){st.v=x;st.confirm=false}
+ else if(a==="sub"){st.s=+x;st.v="chapters"}
+ else if(a==="ch"){var ch=SUBJECTS[st.s].c[+x];if(!ch.q.length)return;st.q=ch.q;st.c=+x;st.i=0;st.p=null;st.sc=0;st.wrong=[];st.v="quiz"}
+ else if(a==="pick"){if(st.p!==null)return;st.p=+x;var q=st.q[st.i];if(st.p===q[2])st.sc++;else st.wrong.push([q[0],q[1][st.p],q[1][q[2]],q[3]])}
+ else if(a==="next"){if(st.i<st.q.length-1){st.i++;st.p=null}else{st.last={s:st.s,c:st.c,sc:st.sc,t:st.q.length};hist.push({s:st.s,c:st.c,sc:st.sc,t:st.q.length,d:Date.now()});save();st.v="result"}}
+ else if(a==="demo"){st.demo=+x}
+ else if(a==="lang"){lang=lang==="bn"?"en":"bn";try{localStorage.setItem("edunova-lang",lang)}catch(e){}}
+ else if(a==="reset"){if(!st.confirm){st.confirm=true}else{hist=[];save();st.confirm=false}}
+ render();if(a==="pick"||a==="demo"||a==="lang")window.scrollTo(0,y)});
+render();
+</script>
+</body>
+</html>
